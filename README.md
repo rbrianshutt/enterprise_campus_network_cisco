@@ -3,7 +3,9 @@
 <p>The topology is documented using a <b>bottom-up approach</b>—starting from end-user connectivity at the Access Layer and building up through the Distribution, Core, Edge, and Wireless layers.</p>
 <h2>Table of Contents</h2>
 - <a href="#1-global-vlan-and-ip-addressing-plan"><b>1. Global VLAN and IP Addressing Plan</b></a>
+
 - <a href="#2-layer-1-access-layer-asw1-asw2"><b>2. Layer 1: Access Layer (ASW1, ASW2)</b></a>
+
 - <a href="#3-layer-2-distribution-layer-dsw1-dsw2"><b>3. Layer 2: Distribution Layer (DSW1, DSW2)</b></a>
 - <a href="#4-layer-3-core-layer-csw1-csw2"><b>4. Layer 3: Core Layer (CSW1, CSW2)</b></a>
 - <a href="#5-layer-4-edge-layer-er1-er2"><b>5. Layer 4: Edge Layer (ER1, ER2)</b></a>
