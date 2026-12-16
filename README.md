@@ -226,13 +226,23 @@
 - <b>Centralized DHCP and Loopback (ER1):</b> <code>Loopback0</code> configured on <b>ER1</b> (<code>10.10.255.1/32</code>) as the relay target for Distribution SVIs (with <b>ER2</b> configured for relay/failover), hosting centralized DHCP pools with excluded static ranges (<code>.1</code>–<code>.10</code>), HSRP default gateways, DNS servers, and <b>Option 43</b> for WLC discovery (<code>10.10.99.10</code>).
   
 <h2 id="6-wireless-lan-controller-wlc-integration">6. Wireless LAN Controller (WLC) Integration</h2>
+
 - <b>Management IP:</b> <code>10.10.99.10/24</code> (Default Gateway: <code>10.10.99.1</code>).
+- 
 - <b>Physical Uplinks:</b> Connected via an 802.1Q trunk to the Core layer carrying VLANs <code>10</code> (Staff), <code>20</code> (Students), <code>50</code> (Guest-WiFi), and <code>99</code> (Management).
+  
 - <b>AP Discovery:</b> Lightweight Access Points (<code>LAP-PT</code>) connected at the Access Layer receive IP addresses via DHCP on <b>VLAN 99</b> and locate the WLC via DHCP Option 43.
+  
 - <b>SSID Mapping:</b> <b>Staff Wi-Fi</b> mapped to <b>VLAN 10</b> (<code>10.10.10.0/24</code>), <b>Student Wi-Fi</b> mapped to <b>VLAN 20</b> (<code>10.10.20.0/23</code>), and <b>Guest Wi-Fi</b> mapped to <b>VLAN 50</b> (<code>10.10.50.0/23</code>).
+  
 <h2 id="7-verification-and-testing-checklist">7. Verification and Testing Checklist</h2>
+
 - <b>Layer 2 and EtherChannel:</b> Verify <code>show etherchannel summary</code> and <code>show interfaces trunk</code> across Access, Distribution, and Core switches (confirming Native VLAN <code>999</code> and no <code>err-disabled</code> ports).
+  
 - <b>Gateway Redundancy:</b> Run <code>show standby brief</code> on <b>DSW1</b> and <b>DSW2</b> to confirm HSRP Active/Standby roles and virtual IPs.
+  
 - <b>Dynamic Routing:</b> Check <code>show ip ospf neighbor</code> and <code>show ip route</code> across Distribution, Core, and Edge routers to verify full route propagation and <code>O*E2</code> default routes.
+  
 - <b>DHCP and Wireless:</b> Verify wired PCs, IP phones, printers, and wireless clients obtain IPs in their respective VLAN ranges, and confirm LAPs register with the WLC at <code>10.10.99.10</code>.
+  
 - <b>End-to-End Connectivity and NAT:</b> Ping internal gateways, cross-VLAN hosts, and external ISP addresses (<code>198.51.100.1</code> / <code>198.51.100.5</code>) from end devices, and verify translations using <code>show ip nat translations</code> on <b>ER1</b> and <b>ER2</b>.
