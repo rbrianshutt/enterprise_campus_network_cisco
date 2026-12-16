@@ -108,6 +108,7 @@
 <h2 id="2-layer-1-access-layer-asw1-asw2">2. Layer 1: Access Layer (ASW1, ASW2)</h2>
 <p>The Access Layer provides physical network connectivity to end-user devices, IP phones, printers, and Lightweight Access Points (LAP-PT).</p>
 <h3>Key Configurations</h3>
+
 - <b>Distribution Uplinks:</b> Redundant 802.1Q trunk links (<code>switchport mode trunk</code>) to <b>DSW1</b> and <b>DSW2</b> with explicit allowed VLAN lists (<code>10,20,30,40,50,99</code>) and dedicated Native VLAN <code>999</code> (<code>switchport trunk native vlan 999</code>).
 
 - <b>Endpoint and Voice Ports:</b> Standard access ports (<code>switchport mode access</code>) assigned to data VLANs (<code>10</code>, <code>20</code>, <code>40</code>), voice-enabled ports configured with <code>switchport voice vlan 30</code> for daisy-chained PCs and IP phones, and access/trunk ports for Lightweight Access Points (<code>LAP-PT</code>).
