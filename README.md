@@ -228,7 +228,7 @@
 <h2 id="6-wireless-lan-controller-wlc-integration">6. Wireless LAN Controller (WLC) Integration</h2>
 
 - <b>Management IP:</b> <code>10.10.99.10/24</code> (Default Gateway: <code>10.10.99.1</code>).
-- 
+  
 - <b>Physical Uplinks:</b> Connected via an 802.1Q trunk to the Core layer carrying VLANs <code>10</code> (Staff), <code>20</code> (Students), <code>50</code> (Guest-WiFi), and <code>99</code> (Management).
   
 - <b>AP Discovery:</b> Lightweight Access Points (<code>LAP-PT</code>) connected at the Access Layer receive IP addresses via DHCP on <b>VLAN 99</b> and locate the WLC via DHCP Option 43.
