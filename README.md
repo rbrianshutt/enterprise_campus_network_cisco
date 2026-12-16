@@ -109,8 +109,11 @@
 <p>The Access Layer provides physical network connectivity to end-user devices, IP phones, printers, and Lightweight Access Points (LAP-PT).</p>
 <h3>Key Configurations</h3>
 - <b>Distribution Uplinks:</b> Redundant 802.1Q trunk links (<code>switchport mode trunk</code>) to <b>DSW1</b> and <b>DSW2</b> with explicit allowed VLAN lists (<code>10,20,30,40,50,99</code>) and dedicated Native VLAN <code>999</code> (<code>switchport trunk native vlan 999</code>).
+
 - <b>Endpoint and Voice Ports:</b> Standard access ports (<code>switchport mode access</code>) assigned to data VLANs (<code>10</code>, <code>20</code>, <code>40</code>), voice-enabled ports configured with <code>switchport voice vlan 30</code> for daisy-chained PCs and IP phones, and access/trunk ports for Lightweight Access Points (<code>LAP-PT</code>).
+
 - <b>Spanning Tree Hardening:</b> Running <b>Rapid PVST+</b> (<code>spanning-tree mode rapid-pvst</code>) with <code>spanning-tree portfast</code> and <code>spanning-tree bpduguard enable</code> on all end-device edge ports.
+  
 - <b>Port Security (Optional):</b> <code>switchport port-security</code> configured with sticky or defined MAC limits and <code>restrict</code> or <code>shutdown</code> violation modes on user-facing ports.
 <h2 id="3-layer-2-distribution-layer-dsw1-dsw2">3. Layer 2: Distribution Layer (DSW1, DSW2)</h2>
 <p>The Distribution Layer acts as the boundary between the Layer 2 switched access domain and the Layer 3 routed core.</p>
