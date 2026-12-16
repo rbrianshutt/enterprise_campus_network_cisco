@@ -116,13 +116,19 @@
 - <b>Spanning Tree Hardening:</b> Running <b>Rapid PVST+</b> (<code>spanning-tree mode rapid-pvst</code>) with <code>spanning-tree portfast</code> and <code>spanning-tree bpduguard enable</code> on all end-device edge ports.
   
 - <b>Port Security (Optional):</b> <code>switchport port-security</code> configured with sticky or defined MAC limits and <code>restrict</code> or <code>shutdown</code> violation modes on user-facing ports.
+  
 <h2 id="3-layer-2-distribution-layer-dsw1-dsw2">3. Layer 2: Distribution Layer (DSW1, DSW2)</h2>
 <p>The Distribution Layer acts as the boundary between the Layer 2 switched access domain and the Layer 3 routed core.</p>
 <h3>Key Configurations</h3>
+
 - <b>Downlinks and Interconnects:</b> 802.1Q trunks down to <b>ASW1</b> and <b>ASW2</b> matching <b>Native VLAN 999</b>, plus a direct <b>LACP EtherChannel</b> bundle between <b>DSW1</b> and <b>DSW2</b> for inter-switch traffic and HSRP synchronization.
+
 - <b>Layer 3 SVIs and HSRP Redundancy:</b> Switched Virtual Interfaces (SVIs) created for VLANs <code>10, 20, 30, 40, 50, 99</code> paired with <b>HSRP</b> virtual IPs (<code>.1</code>), active/standby priorities, and <code>preempt</code> enabled.
+  
 - <b>DHCP Relay:</b> <code>ip helper-address 10.10.255.1</code> configured on client-facing SVIs (VLANs <code>10, 20, 30, 40, 50, 99</code>) pointing to <b>ER1</b>'s Loopback0 interface.
+  
 - <b>Core Uplinks and OSPF:</b> Point-to-point Layer 3 routed uplinks (<code>no switchport</code>) to <b>CSW1</b> and <b>CSW2</b> using <code>/30</code> subnets, participating in <b>OSPF</b> to advertise campus VLANs and transit links upward.
+  
 <h3>Distribution-to-Core /30 Subnet Allocation (10.10.240.0/24)</h3>
 <table>
   <tr>
@@ -164,9 +170,13 @@
 <h2 id="4-layer-3-core-layer-csw1-csw2">4. Layer 3: Core Layer (CSW1, CSW2)</h2>
 <p>The Core Layer provides a high-speed, fault-tolerant Layer 3 transit backbone between the Distribution and Edge layers.</p>
 <h3>Key Configurations</h3>
+
 - <b>High-Speed Backbone:</b> <b>LACP EtherChannel</b> configured between <b>CSW1</b> and <b>CSW2</b> for high-bandwidth core redundancy, alongside redundant Layer 3 point-to-point uplinks to both Edge Routers (<b>ER1</b> and <b>ER2</b>).
+  
 - <b>OSPF Transit Routing:</b> Pure Layer 3 routed interfaces (<code>no switchport</code>) running <b>OSPF</b> across all links to <b>DSW1/2</b> and <b>ER1/2</b> for Equal-Cost Multi-Path (<b>ECMP</b>) load balancing and sub-second convergence.
+  
 - <b>WLC Connectivity:</b> 802.1Q trunk port connected to the central Wireless LAN Controller (WLC), carrying Management (<b>VLAN 99</b>) and wireless client VLANs (<code>10, 20, 50</code>) with <b>Native VLAN 999</b>.
+  
 <h3>Core-to-Edge /30 Subnet Allocation (10.10.241.0/24)</h3>
 <table>
   <tr>
@@ -208,9 +218,13 @@
 <h2 id="5-layer-4-edge-layer-er1-er2">5. Layer 4: Edge Layer (ER1, ER2)</h2>
 <p>The Edge Layer connects the internal enterprise network to external Internet Service Providers (<b>ISP-1</b> and <b>ISP-2</b>), handling NAT/PAT, default route injection, and centralized DHCP services.</p>
 <h3>Key Configurations</h3>
+
 - <b>WAN Connectivity and Default Routing:</b> Dedicated WAN VLANs facing ISPs—<b>ER1 (VLAN 91)</b> at <code>198.51.100.2/30</code> with a default route to <code>198.51.100.1</code> (<b>ISP-1</b>), and <b>ER2 (VLAN 92)</b> at <code>198.51.100.6/30</code> with a default route to <code>198.51.100.5</code> (<b>ISP-2</b>)—paired with <code>default-information originate</code> in <b>OSPF</b>.
+  
 - <b>NAT Overload (PAT):</b> Standard/Extended ACL (<code>NAT_INTERNAL</code>) matching internal RFC 1918 subnets (<code>10.10.0.0 0.0.255.255</code>), internal interfaces marked <code>ip nat inside</code>, WAN interfaces marked <code>ip nat outside</code>, and overload applied via <code>ip nat inside source list NAT_INTERNAL interface GigabitEthernet0/1/1 overload</code>.
+
 - <b>Centralized DHCP and Loopback (ER1):</b> <code>Loopback0</code> configured on <b>ER1</b> (<code>10.10.255.1/32</code>) as the relay target for Distribution SVIs (with <b>ER2</b> configured for relay/failover), hosting centralized DHCP pools with excluded static ranges (<code>.1</code>–<code>.10</code>), HSRP default gateways, DNS servers, and <b>Option 43</b> for WLC discovery (<code>10.10.99.10</code>).
+  
 <h2 id="6-wireless-lan-controller-wlc-integration">6. Wireless LAN Controller (WLC) Integration</h2>
 - <b>Management IP:</b> <code>10.10.99.10/24</code> (Default Gateway: <code>10.10.99.1</code>).
 - <b>Physical Uplinks:</b> Connected via an 802.1Q trunk to the Core layer carrying VLANs <code>10</code> (Staff), <code>20</code> (Students), <code>50</code> (Guest-WiFi), and <code>99</code> (Management).
