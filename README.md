@@ -109,6 +109,10 @@
 <p>The Access Layer provides physical network connectivity to end-user devices, IP phones, printers, and Lightweight Access Points (LAP-PT).</p>
 <h3>Key Configurations</h3>
 
+- <b>Configured access trunks:</b> Set up trunk links to connect access switches to the distribution layer and carry required campus VLANs.
+
+- <b>Hardened edge and endpoint ports:</b> Configured access ports for end devices, assigned voice VLANs where needed, and applied port hardening such as PortFast, BPDU Guard, and port security.
+
 - <b>Distribution Uplinks:</b> Redundant 802.1Q trunk links (<code>switchport mode trunk</code>) to <b>DSW1</b> and <b>DSW2</b> with explicit allowed VLAN lists (<code>10,20,30,40,50,99</code>) and dedicated Native VLAN <code>999</code> (<code>switchport trunk native vlan 999</code>).
 
 - <b>Endpoint and Voice Ports:</b> Standard access ports (<code>switchport mode access</code>) assigned to data VLANs (<code>10</code>, <code>20</code>, <code>40</code>), voice-enabled ports configured with <code>switchport voice vlan 30</code> for daisy-chained PCs and IP phones, and access/trunk ports for Lightweight Access Points (<code>LAP-PT</code>).
@@ -120,6 +124,16 @@
 <h2 id="3-layer-2-distribution-layer-dsw1-dsw2">3. Layer 2: Distribution Layer (DSW1, DSW2)</h2>
 <p>The Distribution Layer acts as the boundary between the Layer 2 switched access domain and the Layer 3 routed core.</p>
 <h3>Key Configurations</h3>
+
+- <b>Built distribution trunks and EtherChannel:</b> Configured trunk links down to the access layer and bundled an EtherChannel link directly between the distribution switches for redundancy and bandwidth.
+
+- <b>Created redundant uplinks to the core:</b> Provisioned point-to-point connections using <code>/30</code> subnets (<code>10.10.240.0/24</code> block) between the distribution switches and <b>CSW1</b> and <b>CSW2</b>.
+
+- <b>Configured Layer 3 SVIs and HSRP:</b> Created Switched Virtual Interfaces (SVIs) for campus VLANs (including VLANs 10, 20, 30, 40, 50, and 99) and configured HSRP virtual IPs and priorities for gateway redundancy.
+
+- <b>Enabled OSPF routing:</b> Advertised campus and point-to-point transit networks into OSPF so internal switches can dynamically route traffic.
+
+- <b>Configured DHCP relay (IP helper):</b> Added <code>ip helper-address</code> entries on client-facing SVIs (specifically VLANs 10, 20, 50, and 99) pointing to the <b>ER1</b> loopback address (<code>10.10.255.1</code>).
 
 - <b>Downlinks and Interconnects:</b> 802.1Q trunks down to <b>ASW1</b> and <b>ASW2</b> matching <b>Native VLAN 999</b>, plus a direct <b>LACP EtherChannel</b> bundle between <b>DSW1</b> and <b>DSW2</b> for inter-switch traffic and HSRP synchronization.
 
@@ -171,6 +185,10 @@
 <p>The Core Layer provides a high-speed, fault-tolerant Layer 3 transit backbone between the Distribution and Edge layers.</p>
 <h3>Key Configurations</h3>
 
+- <b>Built core EtherChannel and distribution uplinks:</b> Configured an EtherChannel between the core switches and established point-to-point links to the distribution switches in the <code>10.10.241.x</code> range.
+
+- <b>Enabled OSPF transit routing:</b> Configured OSPF across core links to provide fast, loop-free campus transit and path redundancy.
+
 - <b>High-Speed Backbone:</b> <b>LACP EtherChannel</b> configured between <b>CSW1</b> and <b>CSW2</b> for high-bandwidth core redundancy, alongside redundant Layer 3 point-to-point uplinks to both Edge Routers (<b>ER1</b> and <b>ER2</b>).
   
 - <b>OSPF Transit Routing:</b> Pure Layer 3 routed interfaces (<code>no switchport</code>) running <b>OSPF</b> across all links to <b>DSW1/2</b> and <b>ER1/2</b> for Equal-Cost Multi-Path (<b>ECMP</b>) load balancing and sub-second convergence.
@@ -216,7 +234,17 @@
   </tr>
 </table>
 <h2 id="5-layer-4-edge-layer-er1-er2">5. Layer 4: Edge Layer (ER1, ER2)</h2>
+
+- <b>Established redundant core links and OSPF:</b> Built redundant links from the edge routers to the core switches and configured OSPF peering to exchange internal and default routes.
+
+- <b>Configured DHCP and relay:</b> Set up DHCP excluded addresses and DHCP pools on <b>ER1</b>, configured DHCP relay on <b>ER2</b>, and created <code>Loopback0</code> (<code>10.10.255.1/32</code>) on <b>ER1</b> (with IP helper addresses pointing there from the distribution SVIs).
+
+- <b>Configured ISP WAN VLANs and default routes:</b> Created WAN VLANs toward the ISPs—<b>VLAN 91</b> on <b>ER1</b> (<code>198.51.100.2</code> toward <code>198.51.100.1</code>) and <b>VLAN 92</b> on <b>ER2</b> (<code>198.51.100.6</code> toward <code>198.51.100.5</code>)—and set default routes.
+
+- <b>Configured NAT/PAT and ping verification:</b> Set up NAT overload (PAT) using <code>ip nat inside source list NAT_INTERNAL interface GigabitEthernet0/1/1 overload</code> and prepared/ran ping tests across devices to verify reachability.
+
 <p>The Edge Layer connects the internal enterprise network to external Internet Service Providers (<b>ISP-1</b> and <b>ISP-2</b>), handling NAT/PAT, default route injection, and centralized DHCP services.</p>
+
 <h3>Key Configurations</h3>
 
 - <b>WAN Connectivity and Default Routing:</b> Dedicated WAN VLANs facing ISPs—<b>ER1 (VLAN 91)</b> at <code>198.51.100.2/30</code> with a default route to <code>198.51.100.1</code> (<b>ISP-1</b>), and <b>ER2 (VLAN 92)</b> at <code>198.51.100.6/30</code> with a default route to <code>198.51.100.5</code> (<b>ISP-2</b>)—paired with <code>default-information originate</code> in <b>OSPF</b>.
