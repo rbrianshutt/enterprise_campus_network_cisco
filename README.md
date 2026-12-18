@@ -235,6 +235,10 @@
 </table>
 <h2 id="5-layer-4-edge-layer-er1-er2">5. Layer 4: Edge Layer (ER1, ER2)</h2>
 
+<p>The Edge Layer connects the internal enterprise network to external Internet Service Providers (<b>ISP-1</b> and <b>ISP-2</b>), handling NAT/PAT, default route injection, and centralized DHCP services.</p>
+
+<h3>Key Configurations</h3>
+
 - <b>Established redundant core links and OSPF:</b> Built redundant links from the edge routers to the core switches and configured OSPF peering to exchange internal and default routes.
 
 - <b>Configured DHCP and relay:</b> Set up DHCP excluded addresses and DHCP pools on <b>ER1</b>, configured DHCP relay on <b>ER2</b>, and created <code>Loopback0</code> (<code>10.10.255.1/32</code>) on <b>ER1</b> (with IP helper addresses pointing there from the distribution SVIs).
@@ -242,10 +246,6 @@
 - <b>Configured ISP WAN VLANs and default routes:</b> Created WAN VLANs toward the ISPs—<b>VLAN 91</b> on <b>ER1</b> (<code>198.51.100.2</code> toward <code>198.51.100.1</code>) and <b>VLAN 92</b> on <b>ER2</b> (<code>198.51.100.6</code> toward <code>198.51.100.5</code>)—and set default routes.
 
 - <b>Configured NAT/PAT and ping verification:</b> Set up NAT overload (PAT) using <code>ip nat inside source list NAT_INTERNAL interface GigabitEthernet0/1/1 overload</code> and prepared/ran ping tests across devices to verify reachability.
-
-<p>The Edge Layer connects the internal enterprise network to external Internet Service Providers (<b>ISP-1</b> and <b>ISP-2</b>), handling NAT/PAT, default route injection, and centralized DHCP services.</p>
-
-<h3>Key Configurations</h3>
 
 - <b>WAN Connectivity and Default Routing:</b> Dedicated WAN VLANs facing ISPs—<b>ER1 (VLAN 91)</b> at <code>198.51.100.2/30</code> with a default route to <code>198.51.100.1</code> (<b>ISP-1</b>), and <b>ER2 (VLAN 92)</b> at <code>198.51.100.6/30</code> with a default route to <code>198.51.100.5</code> (<b>ISP-2</b>)—paired with <code>default-information originate</code> in <b>OSPF</b>.
   
