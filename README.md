@@ -143,7 +143,7 @@
   
 - <b>Core Uplinks and OSPF:</b> Point-to-point Layer 3 routed uplinks (<code>no switchport</code>) to <b>CSW1</b> and <b>CSW2</b> using <code>/30</code> subnets, participating in <b>OSPF</b> to advertise campus VLANs and transit links upward.
   
-<h3>Distribution-to-Core /30 Subnet Allocation (10.10.240.0/24)</h3>
+<h3>Distribution-to-Core /30 Subnet Allocation (10.10.240.0/30)</h3>
 <table>
   <tr>
     <th>Link</th>
@@ -195,7 +195,7 @@
   
 - <b>WLC Connectivity:</b> 802.1Q trunk port connected to the central Wireless LAN Controller (WLC), carrying Management (<b>VLAN 99</b>) and wireless client VLANs (<code>10, 20, 50</code>) with <b>Native VLAN 999</b>.
   
-<h3>Core-to-Edge /30 Subnet Allocation (10.10.241.0/24)</h3>
+<h3>Core-to-Edge /30 Subnet Allocation (10.10.241.0/30)</h3>
 <table>
   <tr>
     <th>Link</th>
