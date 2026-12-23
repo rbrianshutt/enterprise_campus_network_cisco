@@ -185,8 +185,6 @@
   
 - <b>OSPF Transit Routing:</b> Pure Layer 3 routed interfaces (<code>no switchport</code>) running <b>OSPF</b> across all links to <b>DSW1/2</b> and <b>ER1/2</b> for Equal-Cost Multi-Path (<b>ECMP</b>) load balancing and sub-second convergence.
   
-- <b>WLC Connectivity:</b> 802.1Q trunk port connected to the central Wireless LAN Controller (WLC), carrying Management (<b>VLAN 99</b>) and wireless client VLANs (<code>10, 20, 50</code>) with <b>Native VLAN 999</b>.
-  
 <h3>Core-to-Edge /30 Subnet Allocation (10.10.241.0/30)</h3>
 <table>
   <tr>
@@ -239,22 +237,12 @@
 
 - <b>Configured NAT/PAT and ping verification:</b> Set up NAT overload (PAT) using <code>ip nat inside source list NAT_INTERNAL interface GigabitEthernet0/1/1 overload</code> and prepared/ran ping tests across devices to verify reachability.
 
-- <b>WAN Connectivity and Default Routing:</b> Dedicated WAN VLANs facing ISPs—<b>ER1 (VLAN 91)</b> at <code>198.51.100.2/30</code> with a default route to <code>198.51.100.1</code> (<b>ISP-1</b>), and <b>ER2 (VLAN 92)</b> at <code>198.51.100.6/30</code> with a default route to <code>198.51.100.5</code> (<b>ISP-2</b>)—paired with <code>default-information originate</code> in <b>OSPF</b>.
-  
-- <b>NAT Overload (PAT):</b> Standard/Extended ACL (<code>NAT_INTERNAL</code>) matching internal RFC 1918 subnets (<code>10.10.0.0 0.0.255.255</code>), internal interfaces marked <code>ip nat inside</code>, WAN interfaces marked <code>ip nat outside</code>, and overload applied via <code>ip nat inside source list NAT_INTERNAL interface GigabitEthernet0/1/1 overload</code>.
+<h2 id="6-wireless-lan-controller-wlc-integration">6. Wireless / Autonomous APs</h2>
 
-- <b>Centralized DHCP and Loopback (ER1):</b> <code>Loopback0</code> configured on <b>ER1</b> (<code>10.10.255.1/32</code>) as the relay target for Distribution SVIs (with <b>ER2</b> configured for relay/failover), hosting centralized DHCP pools with excluded static ranges (<code>.1</code>–<code>.10</code>), HSRP default gateways, DNS servers, and <b>Option 43</b> for WLC discovery (<code>10.10.99.10</code>).
-  
-<h2 id="6-wireless-lan-controller-wlc-integration">6. Wireless LAN Controller (WLC) Integration</h2>
+- <b>Deployed Staff autonomous AP:</b> Configured an autonomous access point mapped to the Staff VLAN (<b>VLAN 10</b>) and Staff Wi-Fi SSID.
 
-- <b>Management IP:</b> <code>10.10.99.10/24</code> (Default Gateway: <code>10.10.99.1</code>).
-  
-- <b>Physical Uplinks:</b> Connected via an 802.1Q trunk to the Core layer carrying VLANs <code>10</code> (Staff), <code>20</code> (Students), <code>50</code> (Guest-WiFi), and <code>99</code> (Management).
-  
-- <b>AP Discovery:</b> Lightweight Access Points (<code>LAP-PT</code>) connected at the Access Layer receive IP addresses via DHCP on <b>VLAN 99</b> and locate the WLC via DHCP Option 43.
-  
-- <b>SSID Mapping:</b> <b>Staff Wi-Fi</b> mapped to <b>VLAN 10</b> (<code>10.10.10.0/24</code>), <b>Student Wi-Fi</b> mapped to <b>VLAN 20</b> (<code>10.10.20.0/23</code>), and <b>Guest Wi-Fi</b> mapped to <b>VLAN 50</b> (<code>10.10.50.0/23</code>).
-  
+- <b>Deployed Student autonomous AP:</b> Configured a second autonomous access point mapped to the Student VLAN (<b>VLAN 20</b>) and Student Wi-Fi SSID, restricted by distribution ACLs so it cannot access the Staff VLAN (<b>VLAN 10</b>) or Printers (<b>VLAN 40</b>).
+
 <h2 id="7-verification-and-testing-checklist">7. Verification and Testing Checklist</h2>
 
 - <b>Layer 2 and EtherChannel:</b> Verify <code>show etherchannel summary</code> and <code>show interfaces trunk</code> across Access, Distribution, and Core switches (confirming Native VLAN <code>999</code> and no <code>err-disabled</code> ports).
