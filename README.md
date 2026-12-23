@@ -57,7 +57,7 @@
     <td><code>10.10.40.1</code></td>
     <td><code>10.10.40.2</code></td>
     <td><code>10.10.40.3</code></td>
-    <td>Network printers (<code>Printer0</code>, <code>Printer0(1)</code>)</td>
+    <td>Network printers (<code>Printer1</code>, <code>Printer2</code>)</td>
   </tr>
   <tr>
     <td><b>50</b></td>
