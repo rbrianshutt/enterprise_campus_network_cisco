@@ -8,7 +8,7 @@
 - <a href="#3-layer-2-distribution-layer-dsw1-dsw2"><b>3. Layer 2: Distribution Layer (DSW1, DSW2)</b></a>
 - <a href="#4-layer-3-core-layer-csw1-csw2"><b>4. Layer 3: Core Layer (CSW1, CSW2)</b></a>
 - <a href="#5-layer-4-edge-layer-er1-er2"><b>5. Layer 4: Edge Layer (ER1, ER2)</b></a>
-- <a href="#6-wireless-lan-controller-wlc-integration"><b>6. Wireless LAN Controller (WLC) Integration</b></a>
+- <a href="#6-wireless-autonomous-ap"><b>6. Wireless / Autonomous AP's</b></a>
 - <a href="#7-verification-and-testing-checklist"><b>7. Verification and Testing Checklist</b></a>
 
 <h2 id="1-global-vlan-and-ip-addressing-plan">1. Global VLAN and IP Addressing Plan</h2>
@@ -237,7 +237,7 @@
 
 - <b>Configured NAT/PAT and ping verification:</b> Set up NAT overload (PAT) using <code>ip nat inside source list NAT_INTERNAL interface GigabitEthernet0/1/1 overload</code> and prepared/ran ping tests across devices to verify reachability.
 
-<h2 id="6-wireless-lan-controller-wlc-integration">6. Wireless / Autonomous APs</h2>
+<h2 id="6-wireless-autonomous-ap">6. Wireless / Autonomous APs</h2>
 
 - <b>Deployed Staff autonomous AP:</b> Configured an autonomous access point mapped to the Staff VLAN (<b>VLAN 10</b>) and Staff Wi-Fi SSID.
 
