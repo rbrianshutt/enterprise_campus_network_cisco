@@ -119,8 +119,6 @@
 
 - <b>Spanning Tree Hardening:</b> Running <b>Rapid PVST+</b> (<code>spanning-tree mode rapid-pvst</code>) with <code>spanning-tree portfast</code> and <code>spanning-tree bpduguard enable</code> on all end-device edge ports.
   
-- <b>Port Security (Optional):</b> <code>switchport port-security</code> configured with sticky or defined MAC limits and <code>restrict</code> or <code>shutdown</code> violation modes on user-facing ports.
-  
 <h2 id="3-layer-2-distribution-layer-dsw1-dsw2">3. Layer 2: Distribution Layer (DSW1, DSW2)</h2>
 <p>The Distribution Layer acts as the boundary between the Layer 2 switched access domain and the Layer 3 routed core.</p>
 <h3>Key Configurations</h3>
@@ -135,13 +133,7 @@
 
 - <b>Configured DHCP relay (IP helper):</b> Added <code>ip helper-address</code> entries on client-facing SVIs (specifically VLANs 10, 20, 50, and 99) pointing to the <b>ER1</b> loopback address (<code>10.10.255.1</code>).
 
-- <b>Downlinks and Interconnects:</b> 802.1Q trunks down to <b>ASW1</b> and <b>ASW2</b> matching <b>Native VLAN 999</b>, plus a direct <b>LACP EtherChannel</b> bundle between <b>DSW1</b> and <b>DSW2</b> for inter-switch traffic and HSRP synchronization.
-
-- <b>Layer 3 SVIs and HSRP Redundancy:</b> Switched Virtual Interfaces (SVIs) created for VLANs <code>10, 20, 30, 40, 50, 99</code> paired with <b>HSRP</b> virtual IPs (<code>.1</code>), active/standby priorities, and <code>preempt</code> enabled.
-  
-- <b>DHCP Relay:</b> <code>ip helper-address 10.10.255.1</code> configured on client-facing SVIs (VLANs <code>10, 20, 30, 40, 50, 99</code>) pointing to <b>ER1</b>'s Loopback0 interface.
-  
-- <b>Core Uplinks and OSPF:</b> Point-to-point Layer 3 routed uplinks (<code>no switchport</code>) to <b>CSW1</b> and <b>CSW2</b> using <code>/30</code> subnets, participating in <b>OSPF</b> to advertise campus VLANs and transit links upward.
+- <b>Applied distribution ACLs:</b> Configured access control lists on the distribution layer to enforce traffic boundaries—including blocking student wireless/VLAN traffic from reaching the Staff VLAN (<b>VLAN 10</b>) and Printers (<b>VLAN 40</b>).
   
 <h3>Distribution-to-Core /30 Subnet Allocation (10.10.240.0/30)</h3>
 <table>
