@@ -108,6 +108,9 @@
     <td>Dedicated unused Native VLAN for trunk security</td>
   </tr>
 </table>
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/topology%20with%20interfaces.png)
+
 <h2 id="2-layer-1-access-layer-asw1-asw2">2. Layer 1: Access Layer (ASW1, ASW2)</h2>
 <p>The Access Layer provides physical network connectivity to end-user devices, IP phones, printers, and Lightweight Access Points (LAP-PT).</p>
 <h3>Key Configurations</h3>
