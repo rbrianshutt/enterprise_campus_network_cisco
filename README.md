@@ -317,6 +317,19 @@
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/dsw2%20ip%20ospf%20neighbor.png)
 <br />
 
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/csw1%20ospf%20neighbor.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/csw2%20ospf%20neighbor.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/er1%20ospf%20neighbor.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/er2%20ospf%20neighbor.png)
+<br />
+
+
 
 
   
