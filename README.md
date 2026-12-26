@@ -245,6 +245,30 @@
 
 <h2 id="7-verification-and-testing-checklist">7. Verification and Testing Checklist</h2>
 
+- <b>End-to-End Connectivity and NAT:</b> Ping internal gateways, cross-VLAN hosts, and external ISP addresses (<code>198.51.100.1</code> / <code>198.51.100.5</code>) from end devices, and verify translations using <code>show ip nat translations</code> on <b>ER1</b> and <b>ER2</b>.
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ipconfig.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ping%20printer1.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ping%20staff%20default%20gateway.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ping%20loopback%20address%20er1.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ping%20external%20isp%20address%20er1.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ping%20external%20isp%20address%20er2.png)
+<br />
+
+![]()
+<br />
+
+
 - <b>Layer 2 and EtherChannel:</b> Verify <code>show etherchannel summary</code> and <code>show interfaces trunk</code> across Access, Distribution, and Core switches (confirming Native VLAN <code>999</code> and no <code>err-disabled</code> ports).
   
 - <b>Gateway Redundancy:</b> Run <code>show standby brief</code> on <b>DSW1</b> and <b>DSW2</b> to confirm HSRP Active/Standby roles and virtual IPs.
@@ -253,4 +277,4 @@
   
 - <b>DHCP and Wireless:</b> Verify wired PCs, IP phones, printers, and wireless clients obtain IPs in their respective VLAN ranges, and confirm LAPs register with the WLC at <code>10.10.99.10</code>.
   
-- <b>End-to-End Connectivity and NAT:</b> Ping internal gateways, cross-VLAN hosts, and external ISP addresses (<code>198.51.100.1</code> / <code>198.51.100.5</code>) from end devices, and verify translations using <code>show ip nat translations</code> on <b>ER1</b> and <b>ER2</b>.
+
