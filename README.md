@@ -243,9 +243,28 @@
 
 - <b>Deployed Student autonomous AP:</b> Configured a second autonomous access point mapped to the Student VLAN (<b>VLAN 20</b>) and Student Wi-Fi SSID, restricted by distribution ACLs so it cannot access the Staff VLAN (<b>VLAN 10</b>) or Printers (<b>VLAN 40</b>).
 
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/acl%20dist1%20student%20vlan.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/acl%20dist2%20student%20vlan.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/laptop4%20ping%20printer%20staff%20vlan.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/laptop4%20ping%20printer2%20and%20pc1%20staff%20vlan.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/laptop1%20ping%20printer%201%20and%20pc1%20staff%20vlan.png)
+<br />
+
+![]()
+<br />
+
+
 <h2 id="7-verification-and-testing-checklist">7. Verification and Testing Checklist</h2>
 
-- <b>End-to-End Connectivity and NAT:</b> Ping internal gateways, cross-VLAN hosts, and external ISP addresses (<code>198.51.100.1</code> / <code>198.51.100.5</code>) from end devices, and verify translations using <code>show ip nat translations</code> on <b>ER1</b> and <b>ER2</b>.
+- <b>End-to-End Connectivity and NAT:</b> Ping internal gateways, cross-VLAN hosts, and external ISP addresses (<code>198.51.100.1</code> / <code>198.51.100.6</code>) from end devices, and verify translations using <code>show ip nat translations</code> on <b>ER1</b> and <b>ER2</b>.
 
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ipconfig.png)
 <br />
@@ -265,16 +284,37 @@
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ping%20external%20isp%20address%20er2.png)
 <br />
 
-![]()
+- <b>Layer 2 and EtherChannel:</b> Verify <code>show etherchannel summary</code> and <code>show interfaces trunk</code> across Access, Distribution, and Core switches (confirming Native VLAN <code>999</code> and no <code>err-disabled</code> ports).
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/dsw1%20etherchannel%20summary.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/dsw2%20etherchannel%20summary.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/csw1%20etherchannel%20summary.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/csw2%20etherchannel%20summary.png)
+<br />
+
+- <b>Gateway Redundancy:</b> Run <code>show standby brief</code> on <b>DSW1</b> and <b>DSW2</b> to confirm HSRP Active/Standby roles and virtual IPs.
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/dsw1%20standby%20brief.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/dsw2%20standy%20brief.png)
+<br />
+
+- <b>Dynamic Routing:</b> Check <code>show ip ospf neighbor</code> and <code>show ip route</code> across Distribution, Core, and Edge routers to verify full route propagation and <code>O*E2</code> default routes.
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/dsw1%20ip%20ospf%20neighbor.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/dsw2%20ip%20ospf%20neighbor.png)
 <br />
 
 
-- <b>Layer 2 and EtherChannel:</b> Verify <code>show etherchannel summary</code> and <code>show interfaces trunk</code> across Access, Distribution, and Core switches (confirming Native VLAN <code>999</code> and no <code>err-disabled</code> ports).
-  
-- <b>Gateway Redundancy:</b> Run <code>show standby brief</code> on <b>DSW1</b> and <b>DSW2</b> to confirm HSRP Active/Standby roles and virtual IPs.
-  
-- <b>Dynamic Routing:</b> Check <code>show ip ospf neighbor</code> and <code>show ip route</code> across Distribution, Core, and Edge routers to verify full route propagation and <code>O*E2</code> default routes.
-  
-- <b>DHCP and Wireless:</b> Verify wired PCs, IP phones, printers, and wireless clients obtain IPs in their respective VLAN ranges, and confirm LAPs register with the WLC at <code>10.10.99.10</code>.
+
   
 
