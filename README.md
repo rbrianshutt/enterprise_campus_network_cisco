@@ -252,19 +252,6 @@
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/acl%20dist2%20student%20vlan.png)
 <br />
 
-![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/laptop4%20ping%20printer%20staff%20vlan.png)
-<br />
-
-![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/laptop4%20ping%20printer2%20and%20pc1%20staff%20vlan.png)
-<br />
-
-![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/laptop1%20ping%20printer%201%20and%20pc1%20staff%20vlan.png)
-<br />
-
-![]()
-<br />
-
-
 <h2 id="7-verification-and-testing-checklist">7. Verification and Testing Checklist</h2>
 
 - <b>End-to-End Connectivity and NAT:</b> Ping internal gateways, cross-VLAN hosts, and external ISP addresses (<code>198.51.100.1</code> / <code>198.51.100.6</code>) from end devices, and verify translations using <code>show ip nat translations</code> on <b>ER1</b> and <b>ER2</b>.
@@ -328,6 +315,18 @@
 
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/er2%20ospf%20neighbor.png)
 <br />
+
+Tested Student autonomous AP & ACL isolation: Verified a wireless client on the Student SSID receives a VLAN 20 lease (10.10.20.x–.21.x) and can reach its gateway/WAN, while confirming pings to Staff (VLAN 10) and Printers (VLAN 40) are blocked by the distribution ACLs.<br/>
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/laptop4%20ping%20printer%20staff%20vlan.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/laptop4%20ping%20printer2%20and%20pc1%20staff%20vlan.png)
+<br />
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/laptop1%20ping%20printer%201%20and%20pc1%20staff%20vlan.png)
+<br />
+
 
 
 
