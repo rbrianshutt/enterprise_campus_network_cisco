@@ -256,20 +256,32 @@
 
 - <b>End-to-End Connectivity and NAT:</b> Ping internal gateways, cross-VLAN hosts, and external ISP addresses (<code>198.51.100.2</code> / <code>198.51.100.6</code>) from end devices, and verify translations using <code>show ip nat translations</code> on <b>ER1</b> and <b>ER2</b>.
 
+PC1 ipconfig /all<br/>
+
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ipconfig.png)
 <br />
+
+PC1 able to ping Printer1<br/>
 
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ping%20printer1.png)
 <br />
 
+PC1 able to ping default gateway of Staff VLAN 10.10.10.1<br/>
+
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ping%20staff%20default%20gateway.png)
 <br />
+
+PC1 able to ping loopback address on edge routers 10.10.255.1<br/>
 
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ping%20loopback%20address%20er1.png)
 <br />
 
+PC1 able to ping external address for ISP 198.51.100.2 <br/>
+
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ping%20external%20isp%20address%20er1.png)
 <br />
+
+PC1 able to ping external address for ISP 198.51.100.6 <br/>
 
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ping%20external%20isp%20address%20er2.png)
 <br />
