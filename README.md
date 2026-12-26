@@ -1,4 +1,7 @@
 <h1>Enterprise Campus Network Architecture (Cisco Packet Tracer)</h1>
+
+![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/topology%20no%20interfaces.png)
+
 <p>This repository contains the configuration blueprint, IP addressing schemes, and architectural documentation for a redundant, multi-layer enterprise campus network built in Cisco Packet Tracer.</p>
 <p>The topology is documented using a <b>bottom-up approach</b>—starting from end-user connectivity at the Access Layer and building up through the Distribution, Core, Edge, and Wireless layers.</p>
 <h2>Table of Contents</h2>
