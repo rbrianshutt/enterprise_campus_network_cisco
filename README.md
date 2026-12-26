@@ -254,7 +254,7 @@
 
 <h2 id="7-verification-and-testing-checklist">7. Verification and Testing Checklist</h2>
 
-- <b>End-to-End Connectivity and NAT:</b> Ping internal gateways, cross-VLAN hosts, and external ISP addresses (<code>198.51.100.1</code> / <code>198.51.100.6</code>) from end devices, and verify translations using <code>show ip nat translations</code> on <b>ER1</b> and <b>ER2</b>.
+- <b>End-to-End Connectivity and NAT:</b> Ping internal gateways, cross-VLAN hosts, and external ISP addresses (<code>198.51.100.2</code> / <code>198.51.100.6</code>) from end devices, and verify translations using <code>show ip nat translations</code> on <b>ER1</b> and <b>ER2</b>.
 
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/pc1%20ipconfig.png)
 <br />
