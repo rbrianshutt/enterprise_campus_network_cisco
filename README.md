@@ -328,7 +328,7 @@ PC1 able to ping external address for ISP 198.51.100.6 <br/>
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/er2%20ospf%20neighbor.png)
 <br />
 
-Tested Student autonomous AP & ACL isolation: Verified a wireless client on the Student SSID receives a VLAN 20 lease (10.10.20.x–.21.x) and can reach its gateway/WAN, while confirming pings to Staff (VLAN 10) and Printers (VLAN 40) are blocked by the distribution ACLs.<br/>
+- <b>Tested Student autonomous AP & ACL isolation:</b> Verified a wireless client on the Student SSID receives a VLAN 20 lease (10.10.20.x–.21.x) and can reach its gateway/WAN, while confirming pings to Staff (VLAN 10) and Printers (VLAN 40) are blocked by the distribution ACLs.<br/>
 
 Laptop 4 is able to ping the default gateway for the Student VLAN 10.10.20.1<br/>
 
