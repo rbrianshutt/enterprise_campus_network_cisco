@@ -318,14 +318,22 @@
 
 Tested Student autonomous AP & ACL isolation: Verified a wireless client on the Student SSID receives a VLAN 20 lease (10.10.20.x–.21.x) and can reach its gateway/WAN, while confirming pings to Staff (VLAN 10) and Printers (VLAN 40) are blocked by the distribution ACLs.<br/>
 
+Laptop 4 is able to ping the default gateway for the Student VLAN 10.10.20.1<br/>
+
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/laptop4%20ping%20studnet%20vlan%20default%20gateway.png)
 <br />
+
+Laptop 4 is unable to ping PC2<br/>
 
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/laptop4%20ping%20printer%20staff%20vlan.png)
 <br />
 
+Laptop 4 in also unable to ping Printer2 or PC1<br/>
+
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/laptop4%20ping%20printer2%20and%20pc1%20staff%20vlan.png)
 <br />
+
+Laptop 1 is able to ping Printer 1 and PC1<br/>
 
 ![](https://github.com/rbrianshutt/enterprise_campus_network_cisco/blob/main/laptop1%20ping%20printer%201%20and%20pc1%20staff%20vlan.png)
 <br />
